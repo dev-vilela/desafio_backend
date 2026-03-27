@@ -5,12 +5,10 @@ import com.vaga.backend.alunos.dto.AlunoResponse;
 import com.vaga.backend.alunos.dto.MatriculaDTO;
 import com.vaga.backend.alunos.entity.Aluno;
 import com.vaga.backend.alunos.entity.Matricula;
-import com.vaga.backend.alunos.repository.AlunoRepository;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
 
-import static java.util.stream.Collectors.toList;
 
 @Component
 public class AlunoMapper {
@@ -23,9 +21,10 @@ public class AlunoMapper {
 
         List<Matricula> matriculas = request.matriculas().stream().map(m ->{
             Matricula matricula = new Matricula();
-            matricula.setCodigoMatricula(m.getCodigoMatricula());
-            matricula.setDataInicio(m.getDataInicio());
-            matricula.setNomeCurso(m.getNomeCurso());
+            matricula.setCodigoMatricula(m.codigoMatricula());
+            matricula.setDataInicio(m.dataInicio());
+            matricula.setNomeCurso(m.nomeCurso());
+            matricula.setAluno(aluno);
 
             return matricula;
         }).toList();
